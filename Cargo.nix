@@ -649,7 +649,7 @@ rec {
       };
       "listener-library" = rec {
         crateName = "listener-library";
-        version = "0.4.0";
+        version = "0.4.1";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "listener_library";

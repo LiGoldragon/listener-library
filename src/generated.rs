@@ -611,7 +611,7 @@ pub struct Backend {
 )]
 pub enum Delivery {
     Pasted,
-    Copied(Copied),
+    Copied,
     Kept,
 }
 #[rustfmt::skip]
@@ -759,7 +759,7 @@ pub enum Hearing {
 )]
 pub enum Handing {
     Pasted,
-    Copied(Copied),
+    Copied,
     Kept,
 }
 #[rustfmt::skip]
@@ -834,7 +834,7 @@ pub struct Exhausted(pub Notification);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Copied(pub Notification);
+pub struct TextCopied(pub Notification);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -872,7 +872,7 @@ pub struct Interrupted(pub Notification);
 pub struct NoticeWording {
     pub backend_failed: BackendFailed,
     pub exhausted: Exhausted,
-    pub copied: Copied,
+    pub text_copied: TextCopied,
     pub paste_failed: PasteFailed,
     pub copy_failed: CopyFailed,
     pub keep_failed: KeepFailed,

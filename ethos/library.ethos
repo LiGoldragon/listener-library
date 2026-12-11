@@ -60,7 +60,7 @@ Library
   Part.[ Said.Words JobSlot BackendSlot FailureSlot DetailSlot StatusSlot ]
   Phrase.⟦Part⟧
   Notification.{ Summary.Phrase Body.Phrase }
-  NoticeWording.{ BackendFailed.Notification Exhausted.Notification Copied.Notification
+  NoticeWording.{ BackendFailed.Notification Exhausted.Notification TextCopied.Notification
     PasteFailed.Notification CopyFailed.Notification KeepFailed.Notification
     Interrupted.Notification }
   InterruptionWording.{ MicrophoneLost.Phrase Unwritable.Phrase Gap.Phrase }

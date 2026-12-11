@@ -1,5 +1,18 @@
 # Upgrades
 
+## 0.4.1 — `Delivery.Copied` and `Handing.Copied` are unit arms again
+
+In 0.4.0, `NoticeWording` declared its copy notice as `Copied.Notification`.
+That made a type named `Copied`, and the unit arms `Copied` of `Delivery` and
+`Handing` became payload arms, `Copied(Copied)`, carrying a `Notification`:
+their layout changed, in the stored record and on the wire (`Options` of
+signal-listener, `Set.Delivery` of meta-signal-listener). The notice is now
+`TextCopied.Notification`, the field `text_copied`, and `Delivery` and `Handing`
+are again as in 0.3.0. No other type changes; 0.4.0 is not to be used.
+
+To upgrade: repin the crate; a consumer that named `NoticeWording.copied` names
+`text_copied`.
+
 ## 0.4.0 — the failure is typed; Configuration carries the Wording
 
 On Signal 13 (5864ab8), datom-codec 0.40 (740e59ca), protos 0.37
