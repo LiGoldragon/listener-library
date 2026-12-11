@@ -1,6 +1,7 @@
 Library
-[ :translator:DatomReadingBudget :nexus:Unobserved ]
+[ :nexus:Unobserved ]
 [ JobId.String Text.String Moment.Integer BackendName.String ModelName.String
+  NodeLimit.Integer DepthLimit.Integer TextBudget.{ NodeLimit DepthLimit }
   Milliseconds.Integer Decibels.Integer Stall.Seconds Reopenings.Integer StartDeadline.Seconds DesktopDeadline.Seconds
   ServiceAddress.String SecretEntry.String Language.String Instruction.String
   Term.String Failure.String Program.String SourceName.String ProviderId.String
@@ -35,19 +36,19 @@ Library
   Protocol.[ OpenAiTranscription Gemini OpenAiRealtimeTranscription.Streaming ]
   Backend.{ BackendName Protocol ServiceAddress ModelName SecretEntry Language Instruction Timeout.Seconds }
   Delivery.[ Pasted Copied Kept ]
-  Options.{ Option<Delivery> Option<Vector<BackendName>> }
+  Options.{ Option<Delivery> Option<⟦BackendName⟧> }
   Sequence.[ AsRecorded AsReady ] Retention.[ Forever Days ]
   Source.[ Default Named.SourceName ]
   Failing.[ Failure Unobserved ] Try.{ BackendName Failing }
   Transcript.{ BackendName Option<ProviderId> Text }
   State.[ Recording Transcribing Waiting Delivered Failed Cancelled ]
   JobState.{ JobId State } Ready.{ JobId Text Delivery } Past.{ JobId Moment Text }
-  Hearing.[ Heard.{ Transcript Vector<Try> } Exhausted.Vector<Try> ]
+  Hearing.[ Heard.{ Transcript ⟦Try⟧ } Exhausted.⟦Try⟧ ]
   Handing.[ Pasted Copied Kept ]
-  Configuration.{ Vector<Backend> Order.Vector<BackendName> Delivery Sequence
-    AudioKept.Retention TextKept.Retention Vector<Term> Kilobits Source HistoryLength
+  Configuration.{ ⟦Backend⟧ Order.⟦BackendName⟧ Delivery Sequence
+    AudioKept.Retention TextKept.Retention ⟦Term⟧ Kilobits Source HistoryLength
     PasteProgram.Program CopyProgram.Program SecretProgram.Program
     AudioDirectory.Directory LiveDirectory.Directory Segmenting Stall Reopenings
-    StartDeadline DesktopDeadline Budget.DatomReadingBudget RecordingSettings } ]
+    StartDeadline DesktopDeadline Budget.TextBudget RecordingSettings } ]
 []
 []
