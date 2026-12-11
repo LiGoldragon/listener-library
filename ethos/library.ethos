@@ -4,7 +4,7 @@ Library
   NodeLimit.Integer DepthLimit.Integer TextBudget.{ NodeLimit DepthLimit }
   Milliseconds.Integer Decibels.Integer Stall.Seconds Reopenings.Integer StartDeadline.Seconds DesktopDeadline.Seconds
   ServiceAddress.String SecretEntry.String Language.String Instruction.String
-  Term.String Failure.String Program.String SourceName.String ProviderId.String
+  Term.String Detail.String Program.String SourceName.String ProviderId.String
   Seconds.Integer Days.Integer Kilobits.Integer HistoryLength.Integer
   UnknownBackend.BackendName
   Directory.String AudioLocation.{ Directory JobId }
@@ -12,6 +12,17 @@ Library
   LiveFormat.{ SampleRate Channels }
   Streaming.{ SampleRate Chunk.Milliseconds Shortest.Milliseconds }
   Segmenting.{ Quiet.Decibels Pause.Milliseconds Longest.Seconds Joiner.Text }
+  Failure.[
+    ProgramUnstarted.Detail ProgramWithoutInput ProgramUnobserved.Detail
+    TextUnsupplied.Detail ProgramEnded.Detail
+    KeyUnsupplied AudioUnreadable DeadlineReached AddressRefused ModelInvalid
+    ExchangeIncomplete ServiceStatus.Integer ResponseMalformed
+    LiveUnsupported FormatInvalid StallInvalid ReopeningsInvalid
+    LiveAudioUnreadable LiveAddressRefused LiveEventMalformed StreamStalled
+    LiveDeadlineReached ServiceClosedOpening ServiceClosedSegments SessionRejected
+    Network.Detail Service.Detail RuntimeUnbuilt.Detail
+    BusUnreachable.Detail NotificationFailed.Detail NotificationUnidentified
+    Described.Detail ]
   Interruption.{ JobId Failure }
   AudioServerAddress.String PulseApplicationName.String SampleRate.Integer
   CaptureFragmentBytes.Integer CaptureBufferBytes.Integer PendingPcmFrames.Integer
@@ -45,10 +56,35 @@ Library
   JobState.{ JobId State } Ready.{ JobId Text Delivery } Past.{ JobId Moment Text }
   Hearing.[ Heard.{ Transcript ⟦Try⟧ } Exhausted.⟦Try⟧ ]
   Handing.[ Pasted Copied Kept ]
+  Words.Text
+  Part.[ Said.Words JobSlot BackendSlot FailureSlot DetailSlot StatusSlot ]
+  Phrase.⟦Part⟧
+  Notification.{ Summary.Phrase Body.Phrase }
+  NoticeWording.{ BackendFailed.Notification Exhausted.Notification Copied.Notification
+    PasteFailed.Notification CopyFailed.Notification KeepFailed.Notification
+    Interrupted.Notification }
+  InterruptionWording.{ MicrophoneLost.Phrase Unwritable.Phrase Gap.Phrase }
+  UnobservedWording.{ Unsubmitted.Phrase Unadmitted.Phrase Undecodable.Phrase Unanswered.Phrase }
+  FailureWording.{
+    ProgramUnstartedWords.Phrase ProgramWithoutInputWords.Phrase ProgramUnobservedWords.Phrase
+    TextUnsuppliedWords.Phrase ProgramEndedWords.Phrase
+    KeyUnsuppliedWords.Phrase AudioUnreadableWords.Phrase DeadlineReachedWords.Phrase
+    AddressRefusedWords.Phrase ModelInvalidWords.Phrase ExchangeIncompleteWords.Phrase
+    ServiceStatusWords.Phrase ResponseMalformedWords.Phrase
+    LiveUnsupportedWords.Phrase FormatInvalidWords.Phrase StallInvalidWords.Phrase
+    ReopeningsInvalidWords.Phrase
+    LiveAudioUnreadableWords.Phrase LiveAddressRefusedWords.Phrase LiveEventMalformedWords.Phrase
+    StreamStalledWords.Phrase LiveDeadlineReachedWords.Phrase ServiceClosedOpeningWords.Phrase
+    ServiceClosedSegmentsWords.Phrase SessionRejectedWords.Phrase
+    NetworkWords.Phrase ServiceWords.Phrase RuntimeUnbuiltWords.Phrase
+    BusUnreachableWords.Phrase NotificationFailedWords.Phrase NotificationUnidentifiedWords.Phrase
+    DescribedWords.Phrase }
+  Wording.{ ApplicationName.Words NoticeWording FailureWording UnobservedWording
+    InterruptionWording }
   Configuration.{ ⟦Backend⟧ Order.⟦BackendName⟧ Delivery Sequence
     AudioKept.Retention TextKept.Retention ⟦Term⟧ Kilobits Source HistoryLength
     PasteProgram.Program CopyProgram.Program SecretProgram.Program
     AudioDirectory.Directory LiveDirectory.Directory Segmenting Stall Reopenings
-    StartDeadline DesktopDeadline Budget.TextBudget RecordingSettings } ]
+    StartDeadline DesktopDeadline Budget.TextBudget RecordingSettings Wording } ]
 []
 []

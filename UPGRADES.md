@@ -1,5 +1,49 @@
 # Upgrades
 
+## 0.4.0 — the failure is typed; Configuration carries the Wording
+
+On Signal 13 (5864ab8), datom-codec 0.40 (740e59ca), protos 0.37
+(e1d7e966), Ethos Zero 36 (e6081fcc) and Nexus 0.15 (aaf1949).
+
+`Failure` is the typed failure, an enum, where it was a `String`. Each arm is one
+sentence a body wrote, as a cause. Words that come from outside Listener, such as
+an OS error, a provider's message or an exit status, are a `Detail`
+(`Detail.String`) carried by the arm and never part of its meaning:
+
+```ethos
+Failure.[
+  ProgramUnstarted.Detail ProgramWithoutInput ProgramUnobserved.Detail
+  TextUnsupplied.Detail ProgramEnded.Detail
+  KeyUnsupplied AudioUnreadable DeadlineReached AddressRefused ModelInvalid
+  ExchangeIncomplete ServiceStatus.Integer ResponseMalformed
+  LiveUnsupported FormatInvalid StallInvalid ReopeningsInvalid
+  LiveAudioUnreadable LiveAddressRefused LiveEventMalformed StreamStalled
+  LiveDeadlineReached ServiceClosedOpening ServiceClosedSegments SessionRejected
+  Network.Detail Service.Detail RuntimeUnbuilt.Detail
+  BusUnreachable.Detail NotificationFailed.Detail NotificationUnidentified
+  Described.Detail ]
+```
+
+`SessionRejected` is the service's rejection without a message; `Service` carries
+the provider's own message. `Described` holds words from the world that no other
+arm names, and every failure stored as prose before this version.
+`Interruption.{ JobId Failure }`, `Incomplete`, `Failing` and `Try` keep their
+shapes, with the typed `Failure`.
+
+The words are data. A `Phrase` is a vector of `Part`: `Said.Words` is fixed text,
+and `JobSlot`, `BackendSlot`, `FailureSlot`, `DetailSlot` and `StatusSlot` are
+filled by the Nexus when it renders. `Notification.{ Summary Body }` is a title and
+a body. `Wording` holds the `ApplicationName`, a `NoticeWording` (one
+`Notification` per notice), a `FailureWording` (one `Phrase` per `Failure` arm,
+each field named after its arm and ending in `Words`), an `UnobservedWording`
+and an `InterruptionWording`. `Configuration` gains `Wording` as its last field.
+
+To upgrade: a consumer that built or matched `Failure(String)` names an arm; a
+consumer that builds a `Configuration` gives a `Wording`; a stored `Configuration`
+or `Failure` is read through the previous layout, a prose failure becoming
+`Described`. The Nexus, translator and clients are deployed together: the wire
+forms and the stored layout changed.
+
 ## 0.3.0 — TextBudget replaces the translator's budget; the train
 
 On Signal 13 (5864ab8), datom-codec 0.40 (740e59ca), protos 0.37
