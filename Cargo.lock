@@ -95,21 +95,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ethos-zero"
-version = "41.0.1"
-source = "git+https://github.com/LiGoldragon/ethos-zero?rev=f7c5925d594e424126fdd999a4c3e02fd92c9671#f7c5925d594e424126fdd999a4c3e02fd92c9671"
-dependencies = [
- "datom-codec",
- "fnv",
- "prettyplease",
- "proc-macro2",
- "protos",
- "quote",
- "rkyv",
- "syn 3.0.10",
-]
-
-[[package]]
 name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -212,10 +197,10 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "listener-library"
-version = "0.3.1"
+version = "0.3.2"
 dependencies = [
  "datom-codec",
- "ethos-zero 41.0.1",
+ "ethos-zero",
  "futures-channel",
  "futures-util",
  "mio",
@@ -275,7 +260,7 @@ version = "0.17.0"
 source = "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#7708f8fd1e6dbea514946018f1b471e186bc4ab0"
 dependencies = [
  "datom-codec",
- "ethos-zero 41.0.0",
+ "ethos-zero",
  "futures-util",
  "protos",
  "rkyv",
