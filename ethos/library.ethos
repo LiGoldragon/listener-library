@@ -1,11 +1,16 @@
 Library
 [ :translator:DatomReadingBudget :nexus:Unobserved ]
 [ JobId.String Text.String Moment.Integer BackendName.String ModelName.String
+  Milliseconds.Integer Decibels.Integer Stall.Seconds Reopenings.Integer StartDeadline.Seconds DesktopDeadline.Seconds
   ServiceAddress.String SecretEntry.String Language.String Instruction.String
   Term.String Failure.String Program.String SourceName.String ProviderId.String
   Seconds.Integer Days.Integer Kilobits.Integer HistoryLength.Integer
   UnknownBackend.BackendName
   Directory.String AudioLocation.{ Directory JobId }
+  LiveLocation.{ Directory JobId }
+  LiveFormat.{ SampleRate Channels }
+  Streaming.{ SampleRate Chunk.Milliseconds Shortest.Milliseconds }
+  Segmenting.{ Quiet.Decibels Pause.Milliseconds Longest.Seconds Joiner.Text }
   Interruption.{ JobId Failure }
   AudioServerAddress.String PulseApplicationName.String SampleRate.Integer
   CaptureFragmentBytes.Integer CaptureBufferBytes.Integer PendingPcmFrames.Integer
@@ -27,7 +32,7 @@ Library
     OpusApplication BitrateControl EncodingComplexity AudioSignal AudioBandwidth
     DiscontinuousTransmission ForwardErrorCorrection ExpectedPacketLoss PagePackets
     AudioDurability GapHandling }
-  Protocol.[ OpenAiTranscription Gemini OpenAiRealtimeTranscription ]
+  Protocol.[ OpenAiTranscription Gemini OpenAiRealtimeTranscription.Streaming ]
   Backend.{ BackendName Protocol ServiceAddress ModelName SecretEntry Language Instruction Timeout.Seconds }
   Delivery.[ Pasted Copied Kept ]
   Options.{ Option<Delivery> Option<Vector<BackendName>> }
@@ -42,6 +47,7 @@ Library
   Configuration.{ Vector<Backend> Order.Vector<BackendName> Delivery Sequence
     AudioKept.Retention TextKept.Retention Vector<Term> Kilobits Source HistoryLength
     PasteProgram.Program CopyProgram.Program SecretProgram.Program
-    AudioDirectory.Directory Budget.DatomReadingBudget RecordingSettings } ]
+    AudioDirectory.Directory LiveDirectory.Directory Segmenting Stall Reopenings
+    StartDeadline DesktopDeadline Budget.DatomReadingBudget RecordingSettings } ]
 []
 []
