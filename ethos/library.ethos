@@ -22,7 +22,7 @@ Library
     LiveDeadlineReached ServiceClosedOpening ServiceClosedSegments SessionRejected
     Network.Detail Service.Detail RuntimeUnbuilt.Detail
     BusUnreachable.Detail NotificationFailed.Detail NotificationUnidentified
-    Described.Detail ]
+    Described.Detail NothingHeard ]
   Interruption.{ JobId Failure }
   AudioServerAddress.String PulseApplicationName.String SampleRate.Integer
   CaptureFragmentBytes.Integer CaptureBufferBytes.Integer PendingPcmFrames.Integer
@@ -79,10 +79,11 @@ Library
     ServiceClosedSegmentsWords.Phrase SessionRejectedWords.Phrase
     NetworkWords.Phrase ServiceWords.Phrase RuntimeUnbuiltWords.Phrase
     BusUnreachableWords.Phrase NotificationFailedWords.Phrase NotificationUnidentifiedWords.Phrase
-    DescribedWords.Phrase }
+    DescribedWords.Phrase NothingHeardWords.Phrase }
   Wording.{ ApplicationName.Words NoticeWording FailureWording UnobservedWording
     InterruptionWording }
-  Configuration.{ ⟦Backend⟧ Order.⟦BackendName⟧ Delivery Sequence
+  Configuration.{ ⟦Backend⟧ Order.⟦BackendName⟧ Delivery
+    RetranscriptionDelivery.Delivery Sequence
     AudioKept.Retention TextKept.Retention ⟦Term⟧ Kilobits Source HistoryLength
     PasteProgram.Program CopyProgram.Program SecretProgram.Program
     AudioDirectory.Directory LiveDirectory.Directory Segmenting Stall Reopenings

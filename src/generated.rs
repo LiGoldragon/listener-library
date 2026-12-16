@@ -523,6 +523,7 @@ pub enum Failure {
     NotificationFailed(Detail),
     NotificationUnidentified,
     Described(Detail),
+    NothingHeard,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -1404,6 +1405,13 @@ pub struct DescribedWords(pub Phrase);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct NothingHeardWords(pub Phrase);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub struct FailureWording {
     pub program_unstarted_words: ProgramUnstartedWords,
     pub program_without_input_words: ProgramWithoutInputWords,
@@ -1437,6 +1445,7 @@ pub struct FailureWording {
     pub notification_failed_words: NotificationFailedWords,
     pub notification_unidentified_words: NotificationUnidentifiedWords,
     pub described_words: DescribedWords,
+    pub nothing_heard_words: NothingHeardWords,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -1476,6 +1485,13 @@ pub struct Wording {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub struct Order(pub alloc::vec::Vec<BackendName>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct RetranscriptionDelivery(pub Delivery);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -1597,6 +1613,7 @@ pub struct Configuration {
     pub backend_vector: alloc::vec::Vec<Backend>,
     pub order: Order,
     pub delivery: Delivery,
+    pub retranscription_delivery: RetranscriptionDelivery,
     pub sequence: Sequence,
     pub audio_kept: AudioKept,
     pub text_kept: TextKept,
@@ -1620,6 +1637,6 @@ pub struct Configuration {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-7913446312459295863i64),
+    ::signal::ContractDigest(-2532288928724740944i64),
     &[::nexus::DIGEST],
 );

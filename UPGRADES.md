@@ -1,5 +1,34 @@
 # Upgrades
 
+## 0.6.0 — nothing heard, and the retranscription delivery
+
+Listener 1.5.0 in the library.
+
+- `Failure` gains a last variant, `NothingHeard`: a backend answered with no
+  text, for example audio with no speech in it.
+- `FailureWording` gains a last field, `NothingHeardWords.Phrase`: its phrase.
+- `Configuration` gains `RetranscriptionDelivery.Delivery`, right after
+  `Delivery`: how a retranscribed job's text is delivered. It is configured
+  apart from `Delivery`, so that a retranscription can go only to the
+  clipboard (`Copied`) while fresh dictations keep pasting.
+
+```text
+Failure.[ ... Described.Detail NothingHeard ]
+FailureWording.{ ... DescribedWords.Phrase NothingHeardWords.Phrase }
+Configuration.{ ⟦Backend⟧ Order.⟦BackendName⟧ Delivery RetranscriptionDelivery.Delivery Sequence ... }
+```
+
+The generated source digest is -2532288928724740944, where 0.5.0's was
+-7913446312459295863. The wire layout of `Configuration` and of
+`FailureWording` changes, and so does that of meta-signal-listener's `Set`.
+Consumers repin and regenerate together: signal-listener 1.2.0,
+meta-signal-listener 1.4.0 and Listener 1.5.0.
+
+To upgrade: repin the crate; a consumer that builds a `Configuration` or a
+`FailureWording` gives it the new field, a stored `Configuration` is upgraded
+to carry a retranscription delivery, and a match on `Failure` handles
+`NothingHeard`.
+
 ## 0.5.0 — the level interval
 
 The Listener proposal 2.2.0 in the library.
