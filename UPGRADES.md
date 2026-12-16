@@ -1,5 +1,28 @@
 # Upgrades
 
+## 0.5.0 — the level interval
+
+The Listener proposal 2.2.0 in the library.
+
+- `RecordingSettings` gains a last field, `LevelInterval.Milliseconds`.
+- A new type, `Level.Integer`: the loudest sample of one interval in
+  thousandths of full scale, 0 to 1000, linear.
+
+```text
+RecordingSettings.{ ... GapHandling LevelInterval.Milliseconds }
+Level.Integer
+```
+
+The generated source digest is -7913446312459295863, where 0.4.2's was
+2551238460395181660. The wire layout of `RecordingSettings` changes, and so
+does that of `Configuration` and of meta-signal-listener's
+`Set.RecordingSettings`. Consumers repin and regenerate together:
+signal-listener 1.1.0, meta-signal-listener 1.3.0 and Listener 1.4.0.
+
+To upgrade: repin the crate; a consumer that builds a `RecordingSettings`
+gives it the interval, and a stored `RecordingSettings` is upgraded to carry
+one.
+
 ## 0.4.2 — the j820 and m83j lines meet
 
 Merges 0.4.1 (typed `Failure`, `Wording`, the unit `Copied` arms; j820) with

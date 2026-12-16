@@ -43,7 +43,8 @@ Library
     CaptureFragmentBytes CaptureBufferBytes PendingPcmFrames OpusFrameDuration
     OpusApplication BitrateControl EncodingComplexity AudioSignal AudioBandwidth
     DiscontinuousTransmission ForwardErrorCorrection ExpectedPacketLoss PagePackets
-    AudioDurability GapHandling }
+    AudioDurability GapHandling LevelInterval.Milliseconds }
+  Level.Integer
   Protocol.[ OpenAiTranscription Gemini OpenAiRealtimeTranscription.Streaming ]
   Backend.{ BackendName Protocol ServiceAddress ModelName SecretEntry Language Instruction Timeout.Seconds }
   Delivery.[ Pasted Copied Kept ]
