@@ -1,5 +1,17 @@
 # Upgrades
 
+## 0.9.0 — the source and its Pulse address
+
+`PulseServer.Named.AudioServerAddress` becomes `PulseServer.AudioServerAddress`,
+and `Source.Named.SourceName` becomes `Source.SourceName`. The variants keep
+their positions and payloads, so their archived bytes stay the same. Their
+Datom heads, Rust variants and composed digest change.
+
+Repin the ordinary and meta contracts and regenerate both sides of each
+Listener socket with this release. Use Ethos Zero 54.0.0, Datom Codec 0.43.0
+and Signal 20.0.0. In authored settings write the new heads and use bare
+strings wherever guillemets are not needed.
+
 ## 0.8.0 — the words leave the library
 
 Listener 1.8.0 in the library. The Nexus says what happened, typed; the words

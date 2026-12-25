@@ -594,7 +594,7 @@ pub struct PagePackets(pub i64);
 )]
 pub enum PulseServer {
     Default,
-    Named(AudioServerAddress),
+    AudioServerAddress(AudioServerAddress),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -832,7 +832,7 @@ pub enum Retention {
 )]
 pub enum Source {
     Default,
-    Named(SourceName),
+    SourceName(SourceName),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -1092,6 +1092,6 @@ pub struct Configuration {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-7946450610123692157i64),
+    ::signal::ContractDigest(348443576810995961i64),
     &[::nexus::DIGEST],
 );

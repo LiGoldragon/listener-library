@@ -25,7 +25,7 @@ Library
   AudioServerAddress.String PulseApplicationName.String SampleRate.Integer
   CaptureFragmentBytes.Integer CaptureBufferBytes.Integer PendingPcmFrames.Integer
   EncodingComplexity.Integer ExpectedPacketLoss.Integer PagePackets.Integer
-  PulseServer.[ Default Named.AudioServerAddress ]
+  PulseServer.[ Default AudioServerAddress ]
   Channels.[ Mono Stereo ]
   OpusFrameDuration.[ TwoAndHalfMilliseconds FiveMilliseconds TenMilliseconds
     TwentyMilliseconds FortyMilliseconds SixtyMilliseconds ]
@@ -48,7 +48,7 @@ Library
   Delivery.[ Pasted Copied Kept ]
   Options.{ Option<Delivery> Option<⟦BackendName⟧> }
   Sequence.[ AsRecorded AsReady ] Retention.[ Forever Days ]
-  Source.[ Default Named.SourceName ]
+  Source.[ Default SourceName ]
   Failing.[ Failure Unobserved ] Try.{ BackendName Failing }
   Transcript.{ BackendName Option<ProviderId> Text }
   State.[ Recording Transcribing Waiting Delivered Failed Cancelled ]
