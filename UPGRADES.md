@@ -1,5 +1,29 @@
 # Upgrades
 
+## 0.8.0 — the words leave the library
+
+Listener 1.8.0 in the library. The Nexus says what happened, typed; the words
+he reads are the translator's, in one file it is started with.
+
+- `Wording` is gone from `Configuration`, and with it every type it was made
+  of: `Words`, `Part`, `Phrase`, `Notification`, `NoticeWording`,
+  `InterruptionWording`, `UnobservedWording`, `FailureWording`, `Wording` and
+  the `ApplicationName` it began with.
+- `Budget.TextBudget` is gone from `Configuration`, with `TextBudget`,
+  `NodeLimit` and `DepthLimit`: the bounds of reading text in the Nexus, which
+  reads none.
+- `Interruption` is gone; nothing used it.
+
+```text
+Configuration.{ ... StartDeadline DesktopDeadline RecordingSettings }
+```
+
+0.7.0 is a version of the line `notion-emission-digest`, which is not main.
+
+To upgrade: repin signal-listener 1.4.0, meta-signal-listener 1.6.0 and
+Listener 1.8.0 together. A stored `Configuration` is upgraded without the two
+values; what the wording said is written in the translator's words file.
+
 ## 0.6.0 — nothing heard, and the retranscription delivery
 
 Listener 1.5.0 in the library.
