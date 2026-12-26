@@ -12,7 +12,7 @@ impl StreamingProtocol for Protocol {
     fn streaming(&self) -> Option<&Streaming> {
         match self {
             Self::OpenAiRealtimeTranscription(streaming) => Some(streaming),
-            Self::OpenAiTranscription | Self::Gemini => None,
+            Self::OpenAiTranscription => None,
         }
     }
 }

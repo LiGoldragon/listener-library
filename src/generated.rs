@@ -99,21 +99,7 @@ pub struct Milliseconds(pub i64);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Decibels(pub i64);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
 pub struct Stall(pub Seconds);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Reopenings(pub i64);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -273,24 +259,6 @@ impl datom_codec::Keying for SourceName {
     }
 }
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct ProviderId(pub alloc::string::String);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for ProviderId {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -365,26 +333,6 @@ pub struct AudioLocation {
     pub job_id: JobId,
 }
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct LiveLocation {
-    pub directory: Directory,
-    pub job_id: JobId,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct LiveFormat {
-    pub sample_rate: SampleRate,
-    pub channels: Channels,
-}
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -410,96 +358,25 @@ pub struct Streaming {
     pub shortest: Shortest,
 }
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Quiet(pub Decibels);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Pause(pub Milliseconds);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Longest(pub Seconds);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct Joiner(pub Text);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for Joiner {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Segmenting {
-    pub quiet: Quiet,
-    pub pause: Pause,
-    pub longest: Longest,
-    pub joiner: Joiner,
-}
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Failure {
-    ProgramUnstarted(Detail),
-    ProgramWithoutInput,
-    ProgramUnobserved(Detail),
-    TextUnsupplied(Detail),
     ProgramEnded(Detail),
-    KeyUnsupplied,
+    KeyUnsupplied(Detail),
     AudioUnreadable,
+    StreamStalled,
     DeadlineReached,
     AddressRefused,
-    ModelInvalid,
-    ExchangeIncomplete,
-    ServiceStatus(i64),
-    ResponseMalformed,
-    LiveUnsupported,
-    FormatInvalid,
-    StallInvalid,
-    ReopeningsInvalid,
-    LiveAudioUnreadable,
-    LiveAddressRefused,
-    LiveEventMalformed,
-    StreamStalled,
-    LiveDeadlineReached,
-    ServiceClosedOpening,
-    ServiceClosedSegments,
-    SessionRejected,
     Network(Detail),
     Service(Detail),
-    RuntimeUnbuilt(Detail),
-    BusUnreachable(Detail),
-    NotificationFailed(Detail),
-    NotificationUnidentified,
-    Described(Detail),
+    ServiceClosed(Detail),
+    ResponseMalformed,
     NothingHeard,
+    RuntimeUnbuilt(Detail),
+    NotificationFailed(Detail),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -757,7 +634,6 @@ pub struct Level(pub i64);
 )]
 pub enum Protocol {
     OpenAiTranscription,
-    Gemini,
     OpenAiRealtimeTranscription(Streaming),
 }
 #[rustfmt::skip]
@@ -862,7 +738,6 @@ pub struct Try {
 )]
 pub struct Transcript {
     pub backend_name: BackendName,
-    pub provider_id_option: core::option::Option<ProviderId>,
     pub text: Text,
 }
 #[rustfmt::skip]
@@ -917,18 +792,8 @@ pub struct Past {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Heard_Data {
-    pub transcript: Transcript,
-    pub try_vector: alloc::vec::Vec<Try>,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
 pub enum Hearing {
-    Heard(Heard_Data),
+    Transcript(Transcript),
     Exhausted(alloc::vec::Vec<Try>),
 }
 #[rustfmt::skip]
@@ -941,6 +806,7 @@ pub enum Handing {
     Pasted,
     Copied,
     Kept,
+    Failing(Failing),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -1043,24 +909,6 @@ impl datom_codec::Keying for AudioDirectory {
     }
 }
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct LiveDirectory(pub Directory);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for LiveDirectory {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -1082,16 +930,13 @@ pub struct Configuration {
     pub copy_program: CopyProgram,
     pub secret_program: SecretProgram,
     pub audio_directory: AudioDirectory,
-    pub live_directory: LiveDirectory,
-    pub segmenting: Segmenting,
     pub stall: Stall,
-    pub reopenings: Reopenings,
     pub start_deadline: StartDeadline,
     pub desktop_deadline: DesktopDeadline,
     pub recording_settings: RecordingSettings,
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(348443576810995961i64),
+    ::signal::ContractDigest(-3037459816867284740i64),
     &[::nexus::DIGEST],
 );

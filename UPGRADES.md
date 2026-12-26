@@ -1,5 +1,28 @@
 # Upgrades
 
+## 0.10.0 — the recording is one file, heard whole
+
+Listener 2.0.0 in the library.
+
+- `LiveDirectory`, `LiveLocation` and `LiveFormat` are gone: a live backend
+  reads the Opus file as it grows.
+- `Segmenting`, with `Quiet`, `Pause`, `Longest`, `Joiner` and `Decibels`, and
+  `Reopenings` are gone: a recording is not cut, and no connection is opened
+  again.
+- `Protocol.Gemini` is gone.
+- `Failure` holds only what is made: `KeyUnsupplied`,
+  `Network`, `Service` and `ServiceClosed` carry what was said.
+- `Handing` gains `Failing`: a text that was not handed says why.
+- `Transcript` is a backend's name and its text; `ProviderId` is gone.
+- `Hearing` is `Transcript` or `Exhausted`.
+
+```text
+Configuration.{ ... AudioDirectory Stall StartDeadline DesktopDeadline RecordingSettings }
+```
+
+To upgrade: repin signal-listener 3.0.0, meta-signal-listener 3.0.0 and
+Listener 2.0.0 together.
+
 ## 0.9.0 — the source and its Pulse address
 
 `PulseServer.Named.AudioServerAddress` becomes `PulseServer.AudioServerAddress`,
