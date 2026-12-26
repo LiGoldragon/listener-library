@@ -269,13 +269,6 @@ pub struct Kilobits(pub i64);
 )]
 pub struct HistoryLength(pub i64);
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct PublicationCapacity(pub i64);
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -329,13 +322,6 @@ pub struct AudioLocation {
 )]
 pub struct Chunk(pub Milliseconds);
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Shortest(pub Milliseconds);
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -344,7 +330,6 @@ pub struct Shortest(pub Milliseconds);
 pub struct Streaming {
     pub sample_rate: SampleRate,
     pub chunk: Chunk,
-    pub shortest: Shortest,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -687,16 +672,6 @@ pub enum Delivery {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Options {
-    pub delivery_option: core::option::Option<Delivery>,
-    pub backend_name_vector_option: core::option::Option<alloc::vec::Vec<BackendName>>,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
 pub enum Sequence {
     AsRecorded,
     AsReady,
@@ -815,10 +790,6 @@ pub enum Hearing {
 )]
 pub enum PasteExit {
     Delivered,
-    WrongArguments,
-    NoFocusedWindow,
-    FocusUnknown,
-    FocusMoved,
     FailedTool(FailedTool),
 }
 #[rustfmt::skip]
@@ -960,11 +931,10 @@ pub struct Configuration {
     pub stall: Stall,
     pub start_deadline: StartDeadline,
     pub desktop_deadline: DesktopDeadline,
-    pub publication_capacity: PublicationCapacity,
     pub recording_settings: RecordingSettings,
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-6424638055547880826i64),
+    ::signal::ContractDigest(342339141219220388i64),
     &[::nexus::DIGEST, ::translator_contract::DIGEST],
 );

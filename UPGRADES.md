@@ -1,5 +1,23 @@
 # Upgrades
 
+## 0.13.0 — what nothing used is gone
+
+- `Configuration` loses `PublicationCapacity`, the value before
+  `RecordingSettings`.
+- `Streaming.{ SampleRate Chunk.Milliseconds }`: `Shortest` is gone. A sound
+  that is too short is the service's to refuse.
+- `Options` is gone, with `BeginCustom`.
+- `PasteExit.[ Delivered FailedTool ]`: what another program's exit code means
+  is that program's to say, on its standard error.
+
+```datom
+NotPasted.PasteCallEnd.PasteExit.FailedTool.{ 5 «the focus moved» }
+OpenAiRealtimeTranscription.{ 24000 100 }
+```
+
+To upgrade: repin signal-listener 6.0.0, meta-signal-listener 6.0.0 and
+Listener 5.0.0 together.
+
 ## 0.12.1 — the translator's mends
 
 `translator-contract` at `1bfe083`. No type changes.
