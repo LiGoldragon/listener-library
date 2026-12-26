@@ -667,7 +667,7 @@ rec {
       };
       "listener-library" = rec {
         crateName = "listener-library";
-        version = "0.10.0";
+        version = "0.11.0";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "listener_library";
@@ -716,6 +716,11 @@ rec {
             usesDefaultFeatures = false;
             features = [ "io-util" "macros" "net" "process" "rt" "rt-multi-thread" "signal" "sync" "time" "tracing" ];
           }
+          {
+            name = "translator-contract";
+            packageId = "translator-contract";
+            usesDefaultFeatures = false;
+          }
         ];
         buildDependencies = [
           {
@@ -724,7 +729,7 @@ rec {
           }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "nexus/datom" "signal/datom" ];
+          "datom" = [ "dep:datom-codec" "nexus/datom" "signal/datom" "translator-contract/datom" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" ];
       };
@@ -1752,6 +1757,45 @@ rec {
           "valuable" = [ "dep:valuable" ];
         };
         resolvedDefaultFeatures = [ "once_cell" "std" ];
+      };
+      "translator-contract" = rec {
+        crateName = "translator-contract";
+        version = "0.1.0";
+        edition = "2024";
+        workspace_member = null;
+        src = pkgs.fetchgit {
+          url = "https://github.com/LiGoldragon/translator";
+          rev = "9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163";
+          sha256 = "01fl1a8dvlili7bfww6zxmyqjqdh7jpbs5b5mwxcmsafjxan581z";
+        };
+        libName = "translator_contract";
+        dependencies = [
+          {
+            name = "datom-codec";
+            packageId = "datom-codec";
+            optional = true;
+          }
+          {
+            name = "nexus";
+            packageId = "nexus";
+            usesDefaultFeatures = false;
+          }
+          {
+            name = "rkyv";
+            packageId = "rkyv";
+            usesDefaultFeatures = false;
+            features = [ "std" "bytecheck" "little_endian" "pointer_width_32" "unaligned" ];
+          }
+          {
+            name = "signal";
+            packageId = "signal";
+            usesDefaultFeatures = false;
+          }
+        ];
+        features = {
+          "datom" = [ "dep:datom-codec" "nexus/datom" "signal/datom" ];
+        };
+        resolvedDefaultFeatures = [ "datom" ];
       };
       "unicode-ident" = rec {
         crateName = "unicode-ident";

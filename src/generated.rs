@@ -229,24 +229,6 @@ impl datom_codec::Keying for Detail {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 #[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct Program(pub alloc::string::String);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for Program {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SourceName(pub alloc::string::String);
 #[cfg(feature = "datom")]
 #[rustfmt::skip]
@@ -363,9 +345,32 @@ pub struct Streaming {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct FailedTool {
+    pub exit_code: translator_contract::ExitCode,
+    pub standard_error: translator_contract::StandardError,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum KeyUnsupplied {
+    Untuned,
+    Unstarted(translator_contract::Unstarted),
+    Stopped(translator_contract::Stopped),
+    NoKey,
+    FailedTool(FailedTool),
+    ProcessSignal(translator_contract::ProcessSignal),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Failure {
-    ProgramEnded(Detail),
-    KeyUnsupplied(Detail),
+    KeyUnsupplied(KeyUnsupplied),
     AudioUnreadable,
     StreamStalled,
     DeadlineReached,
@@ -376,7 +381,6 @@ pub enum Failure {
     ResponseMalformed,
     NothingHeard,
     RuntimeUnbuilt(Detail),
-    NotificationFailed(Detail),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -802,11 +806,84 @@ pub enum Hearing {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub enum PasteExit {
+    Delivered,
+    WrongArguments,
+    NoFocusedWindow,
+    FocusUnknown,
+    FocusMoved,
+    FailedTool(FailedTool),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum PasteCallEnd {
+    Untuned,
+    Unstarted(translator_contract::Unstarted),
+    Stopped(translator_contract::Stopped),
+    TextNotTakenWhole,
+    PasteExit(PasteExit),
+    ProcessSignal(translator_contract::ProcessSignal),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum CopyExit {
+    Copied,
+    FailedTool(FailedTool),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum CopyCallEnd {
+    Untuned,
+    Unstarted(translator_contract::Unstarted),
+    Stopped(translator_contract::Stopped),
+    TextNotTakenWhole,
+    CopyExit(CopyExit),
+    ProcessSignal(translator_contract::ProcessSignal),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum NotPasted {
+    PasteCallEnd(PasteCallEnd),
+    Unobserved(nexus::Unobserved),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum NotCopied {
+    CopyCallEnd(CopyCallEnd),
+    Unobserved(nexus::Unobserved),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Handing {
     Pasted,
     Copied,
     Kept,
-    Failing(Failing),
+    NotPasted(NotPasted),
+    NotCopied(NotCopied),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -843,60 +920,6 @@ pub struct TextKept(pub Retention);
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 #[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct PasteProgram(pub Program);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for PasteProgram {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct CopyProgram(pub Program);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for CopyProgram {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct SecretProgram(pub Program);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for SecretProgram {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct AudioDirectory(pub Directory);
 #[cfg(feature = "datom")]
 #[rustfmt::skip]
@@ -926,9 +949,6 @@ pub struct Configuration {
     pub kilobits: Kilobits,
     pub source: Source,
     pub history_length: HistoryLength,
-    pub paste_program: PasteProgram,
-    pub copy_program: CopyProgram,
-    pub secret_program: SecretProgram,
     pub audio_directory: AudioDirectory,
     pub stall: Stall,
     pub start_deadline: StartDeadline,
@@ -937,6 +957,6 @@ pub struct Configuration {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-3037459816867284740i64),
-    &[::nexus::DIGEST],
+    ::signal::ContractDigest(-5874672944540007994i64),
+    &[::nexus::DIGEST, ::translator_contract::DIGEST],
 );

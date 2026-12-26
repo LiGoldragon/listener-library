@@ -1,6 +1,6 @@
 [package]
 name = "listener-library"
-version = "0.10.0"
+version = "0.11.0"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -10,12 +10,13 @@ build = "build.rs"
 
 [features]
 default = []
-datom = ["dep:datom-codec", "nexus/datom", "signal/datom"]
+datom = ["dep:datom-codec", "nexus/datom", "signal/datom", "translator-contract/datom"]
 
 [dependencies]
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84992d21f12369a21605502f339", default-features = false }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b", optional = true }
+translator-contract = { git = "https://github.com/LiGoldragon/translator", rev = "9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163", default-features = false }
 nexus = { git = "https://github.com/LiGoldragon/nexus", rev = "ee666a19cf9897391101625e2974cb51cc4938f5", default-features = false }
 # Registry feature closure: Cargo.nix must materialize the Nexus transitives.
 # Removing any carrier below makes the aligned base's edge check refuse.

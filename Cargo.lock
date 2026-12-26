@@ -197,7 +197,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "listener-library"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -208,6 +208,7 @@ dependencies = [
  "rkyv",
  "signal",
  "tokio",
+ "translator-contract",
 ]
 
 [[package]]
@@ -528,6 +529,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a"
 dependencies = [
  "once_cell",
+]
+
+[[package]]
+name = "translator-contract"
+version = "0.1.0"
+source = "git+https://github.com/LiGoldragon/translator?rev=9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163#9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163"
+dependencies = [
+ "datom-codec",
+ "nexus",
+ "rkyv",
+ "signal",
 ]
 
 [[package]]

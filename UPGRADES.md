@@ -1,5 +1,27 @@
 # Upgrades
 
+## 0.11.0 — a program's path is the translator's
+
+- `Program` is gone, and `Configuration` loses `PasteProgram`, `CopyProgram`
+  and `SecretProgram`: which program is called is set on the translator's
+  tuning socket.
+- How each call can end is a type, by name: `PasteCallEnd`, `CopyCallEnd`,
+  and `KeyUnsupplied` for the key. An exit code of the paste is `PasteExit`.
+  What is the same for every call comes from `translator-contract`, the
+  chosen translator's: `Unstarted`, `Stopped`, `ProcessSignal`.
+- `Handing.Failing` is `Handing.NotPasted` or `Handing.NotCopied`, with the
+  call's end, or why nothing is known of it.
+- `Failure` loses `ProgramEnded` and `NotificationFailed`.
+
+```datom
+NotPasted.PasteCallEnd.PasteExit.NoFocusedWindow
+NotPasted.PasteCallEnd.Unstarted.NotFound
+NotCopied.CopyCallEnd.Untuned
+```
+
+To upgrade: repin signal-listener 4.0.0, meta-signal-listener 4.0.0 and
+Listener 3.0.0 together.
+
 ## 0.10.0 — the recording is one file, heard whole
 
 Listener 2.0.0 in the library.
