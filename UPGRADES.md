@@ -1,5 +1,14 @@
 # Upgrades
 
+## 0.12.0 — the Nexus is started with no argument
+
+- `Configuration` gains `PublicationCapacity`, before `RecordingSettings`: how
+  many changes a subscriber may fall behind before it is told the state anew.
+  It was in the datom the Nexus was started with.
+
+To upgrade: repin signal-listener 5.0.0, meta-signal-listener 5.0.0 and
+Listener 4.0.0 together.
+
 ## 0.11.0 — a program's path is the translator's
 
 - `Program` is gone, and `Configuration` loses `PasteProgram`, `CopyProgram`

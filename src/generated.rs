@@ -269,6 +269,13 @@ pub struct Kilobits(pub i64);
 )]
 pub struct HistoryLength(pub i64);
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct PublicationCapacity(pub i64);
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -953,10 +960,11 @@ pub struct Configuration {
     pub stall: Stall,
     pub start_deadline: StartDeadline,
     pub desktop_deadline: DesktopDeadline,
+    pub publication_capacity: PublicationCapacity,
     pub recording_settings: RecordingSettings,
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-5874672944540007994i64),
+    ::signal::ContractDigest(-6424638055547880826i64),
     &[::nexus::DIGEST, ::translator_contract::DIGEST],
 );

@@ -6,6 +6,7 @@ Library
   ServiceAddress.String SecretEntry.String Language.String Instruction.String
   Term.String Detail.String SourceName.String
   Seconds.Integer Days.Integer Kilobits.Integer HistoryLength.Integer
+  PublicationCapacity.Integer
   UnknownBackend.BackendName
   Directory.String AudioLocation.{ Directory JobId }
   Streaming.{ SampleRate Chunk.Milliseconds Shortest.Milliseconds }
@@ -58,6 +59,6 @@ Library
     RetranscriptionDelivery.Delivery Sequence
     AudioKept.Retention TextKept.Retention ⟦Term⟧ Kilobits Source HistoryLength
     AudioDirectory.Directory Stall
-    StartDeadline DesktopDeadline RecordingSettings } ]
+    StartDeadline DesktopDeadline PublicationCapacity RecordingSettings } ]
 []
 []
