@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.12.1 — the translator's mends
+
+`translator-contract` at `1bfe083`. No type changes.
+
 ## 0.12.0 — the Nexus is started with no argument
 
 - `Configuration` gains `PublicationCapacity`, before `RecordingSettings`: how
