@@ -80,21 +80,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ethos-zero"
-version = "54.0.0"
-source = "git+https://github.com/LiGoldragon/ethos-zero?rev=75fa8a10689914efbead641e12c85e787e719a79#75fa8a10689914efbead641e12c85e787e719a79"
-dependencies = [
- "datom-codec",
- "fnv",
- "prettyplease",
- "proc-macro2",
- "protos",
- "quote",
- "rkyv",
- "syn 3.0.10",
-]
-
-[[package]]
 name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -197,7 +182,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "listener-library"
-version = "0.13.1"
+version = "0.13.2"
 dependencies = [
  "datom-codec",
  "futures-channel",
@@ -272,12 +257,12 @@ dependencies = [
 
 [[package]]
 name = "nexus"
-version = "0.21.0"
-source = "git+https://github.com/LiGoldragon/nexus?rev=ee666a19cf9897391101625e2974cb51cc4938f5#ee666a19cf9897391101625e2974cb51cc4938f5"
+version = "0.21.1"
+source = "git+https://github.com/LiGoldragon/nexus?rev=268ca5fff1772e24c367be65074f848d4f9c5206#268ca5fff1772e24c367be65074f848d4f9c5206"
 dependencies = [
  "datom-codec",
- "ethos-zero",
  "futures-util",
+ "logos-zero",
  "protos",
  "rkyv",
  "signal",
@@ -548,8 +533,8 @@ dependencies = [
 
 [[package]]
 name = "translator-contract"
-version = "0.1.1"
-source = "git+https://github.com/LiGoldragon/translator?rev=1bfe083475c6c92c4f0f14b48609e10f3b582722#1bfe083475c6c92c4f0f14b48609e10f3b582722"
+version = "0.1.2"
+source = "git+https://github.com/LiGoldragon/translator?rev=9c95fb4da3b70ff0a601187263fbf82d5410ebbd#9c95fb4da3b70ff0a601187263fbf82d5410ebbd"
 dependencies = [
  "datom-codec",
  "nexus",
