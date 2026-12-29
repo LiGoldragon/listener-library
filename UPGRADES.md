@@ -1,5 +1,14 @@
 # Upgrades
 
+## 0.13.1 — Logos
+
+The declaration is `logos/library.logos` and is checked with Logos Zero 55.0.0.
+The wire contract, digest and public Rust names are unchanged.
+
+Listener 5.0.2 is the current runtime candidate. Before switching a legacy
+store to Listener 5.x, open it once with Listener 1.9.0. Listener 5.x upgrades
+the resulting format-6 store on its first open.
+
 ## 0.13.0 — what nothing used is gone
 
 - `Configuration` loses `PublicationCapacity`, the value before
